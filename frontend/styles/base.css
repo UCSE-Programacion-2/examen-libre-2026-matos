@@ -1,0 +1,134 @@
+/* Reset y elementos base. Mobile First: lo de afuera de @media es para móvil. */
+@import url('variables.css');
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Tipografía */
+body {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--font-size-xl);
+}
+
+h2 {
+  font-size: var(--font-size-lg);
+}
+
+a {
+  color: var(--color-heladeria-dark);
+}
+
+/* Foco visible al navegar con teclado (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Botones: .btn + una variante */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-sauna);
+  color: var(--color-on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--color-sauna-dark);
+}
+
+.btn-secondary {
+  background: var(--color-heladeria);
+  color: var(--color-on-accent);
+}
+
+.btn-secondary:hover {
+  background: var(--color-heladeria-dark);
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Badges de rubro */
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.badge-sauna {
+  background: var(--color-sauna-soft);
+  color: var(--color-sauna-dark);
+}
+
+.badge-heladeria {
+  background: var(--color-heladeria-soft);
+  color: var(--color-heladeria-dark);
+}
+
+/* Tablet en adelante */
+@media (min-width: 48rem) {
+  h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-xl);
+  }
+}
