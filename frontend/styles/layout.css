@@ -1,0 +1,127 @@
+/* Estructura compartida por las 5 vistas: header, navegación, main y footer. */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Enlace para saltar el menú con teclado: visible solo con foco */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -4rem;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 4px solid var(--color-sauna);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background: var(--color-heladeria-soft);
+}
+
+/* La página actual se marca con aria-current en el HTML */
+.nav-link[aria-current='page'] {
+  background: var(--color-heladeria);
+  color: var(--color-on-accent);
+}
+
+.cart-count {
+  min-width: 1.5rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-sauna);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/* flex: 1 empuja el footer al fondo aunque haya poco contenido */
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-style: normal;
+  text-align: center;
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+@media (min-width: 48rem) {
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-8);
+  }
+
+  .site-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-6) var(--space-8);
+  }
+}
+
+/* Texto oculto a la vista pero leído por lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
