@@ -7,6 +7,8 @@
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/forms.css" />
+    <link rel="stylesheet" href="styles/cart.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -40,6 +42,102 @@
 
     <main class="site-main" id="contenido">
       <h1>Carrito</h1>
+      <div class="cart-layout">
+        <section aria-labelledby="items-title">
+          <h2 id="items-title">Tus productos</h2>
+          <ul class="cart-list" id="cart-items">
+            <li class="cart-item">
+              <img src="assets/img/sesiones-sauna.svg" alt="" width="96" height="62" />
+              <div class="cart-item-info">
+                <h3>Sesión Sauna Seco 45 min</h3>
+                <p>$ 9.500 c/u</p>
+              </div>
+              <div class="quantity" role="group" aria-label="Cantidad de Sesión Sauna Seco 45 min">
+                <button class="quantity-btn" type="button" aria-label="Quitar uno">&minus;</button>
+                <span>1</span>
+                <button class="quantity-btn" type="button" aria-label="Sumar uno">+</button>
+              </div>
+              <p class="cart-item-subtotal">$ 9.500</p>
+              <button class="btn btn-danger" type="button">
+                Eliminar<span class="sr-only"> Sesión Sauna Seco 45 min</span>
+              </button>
+            </li>
+            <li class="cart-item">
+              <img src="assets/img/helados-artesanales.svg" alt="" width="96" height="62" />
+              <div class="cart-item-info">
+                <h3>Paleta Artesanal Frutilla al Agua</h3>
+                <p>$ 2.400 c/u</p>
+              </div>
+              <div
+                class="quantity"
+                role="group"
+                aria-label="Cantidad de Paleta Artesanal Frutilla al Agua"
+              >
+                <button class="quantity-btn" type="button" aria-label="Quitar uno">&minus;</button>
+                <span>2</span>
+                <button class="quantity-btn" type="button" aria-label="Sumar uno">+</button>
+              </div>
+              <p class="cart-item-subtotal">$ 4.800</p>
+              <button class="btn btn-danger" type="button">
+                Eliminar<span class="sr-only"> Paleta Artesanal Frutilla al Agua</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="summary-title">
+          <h2 id="summary-title">Resumen</h2>
+          <p class="combo-active" id="combo-message" role="status">
+            Combo Contraste Térmico activado: tenés calor y frío en tu carrito.
+          </p>
+          <dl class="summary">
+            <dt>Subtotal</dt>
+            <dd id="cart-subtotal">$ 14.300</dd>
+            <dt>Descuento Combo Contraste Térmico (-10%)</dt>
+            <dd id="cart-discount">-$ 1.430</dd>
+            <dt class="summary-total">Total Final</dt>
+            <dd class="summary-total" id="cart-total">$ 12.870</dd>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="checkout-title">
+          <h2 id="checkout-title">Checkout simulado</h2>
+          <form class="form" id="checkout-form">
+            <div class="field">
+              <label for="checkout-name">Nombre y apellido</label>
+              <input
+                type="text"
+                id="checkout-name"
+                name="name"
+                autocomplete="name"
+                minlength="3"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="checkout-delivery">Entrega</label>
+              <select id="checkout-delivery" name="delivery" required>
+                <option value="retiro">Retiro en el local</option>
+                <option value="envio">Envío a domicilio</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="checkout-address">Dirección (solo para envío)</label>
+              <input
+                type="text"
+                id="checkout-address"
+                name="address"
+                autocomplete="street-address"
+              />
+            </div>
+            <div class="field">
+              <label for="checkout-notes">Notas</label>
+              <textarea id="checkout-notes" name="notes" rows="3" maxlength="300"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Confirmar pedido</button>
+          </form>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">

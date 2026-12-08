@@ -7,6 +7,7 @@
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/forms.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -40,6 +41,64 @@
 
     <main class="site-main" id="contenido">
       <h1>Ingresar</h1>
+      <div class="auth-layout">
+        <section class="panel" aria-labelledby="login-title">
+          <h2 id="login-title">Iniciar Sesión</h2>
+          <form class="form" id="login-form">
+            <div class="field">
+              <label for="login-email">Correo electrónico</label>
+              <input type="email" id="login-email" name="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                autocomplete="current-password"
+                minlength="8"
+                required
+              />
+            </div>
+            <button class="btn btn-secondary" type="submit">Ingresar</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="register-title">
+          <h2 id="register-title">Registrarse</h2>
+          <form class="form" id="register-form">
+            <div class="field">
+              <label for="register-name">Nombre</label>
+              <input
+                type="text"
+                id="register-name"
+                name="name"
+                autocomplete="name"
+                minlength="2"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="register-email">Correo electrónico</label>
+              <input type="email" id="register-email" name="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="register-password">Contraseña</label>
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                autocomplete="new-password"
+                minlength="8"
+                aria-describedby="register-password-hint"
+                required
+              />
+              <small id="register-password-hint">Mínimo 8 caracteres.</small>
+            </div>
+            <button class="btn btn-primary" type="submit">Crear cuenta</button>
+          </form>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
