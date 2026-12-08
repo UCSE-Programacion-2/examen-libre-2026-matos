@@ -22,10 +22,17 @@
 ---
 
 ## Etapa 1 — Frontend Estático (Issues #3–#8)
-* **PRs cerrados:** `#...`
-* **Decisiones de UI / Accesibilidad (ADR-001):** *(Paleta elegida, estrategia Mobile First, pruebas de contraste WCAG 2.2 AA)*
-* **Bloqueos resueltos:** *(Completar)*
-* **Uso y validación de IA:** *(Completar)*
+* **PRs cerrados:** `#26` (issue #3), `#27` (#4), `#28` (#5), `#29` (#6), `#30` (#7) y el PR de este issue (#8).
+* **Decisiones de UI / Accesibilidad (ADR-001):**
+  * **Paleta:** terracota `#c2410c` (sauna) y azul glaciar `#0369a1` (heladería) sobre neutros claros, definida como variables CSS en `styles/variables.css`.
+  * **Mobile First:** los estilos base son para móvil y se amplían con `min-width` (48rem y 64rem). Flexbox para ordenar en una dirección y CSS Grid para la grilla de productos y los layouts de dos columnas.
+  * **Accesibilidad:** HTML semántico, un `h1` por vista, enlace "Saltar al contenido", `aria-current` en el menú, `:focus-visible`, `<label for>` en los controles y textos `.sr-only` para distinguir botones repetidos.
+  * **Verificación:** script en el navegador sobre las 5 vistas (sin desborde horizontal en 360, 768 y 1280px; en 360px además imágenes con `alt`, controles con etiqueta, jerarquía de encabezados, enlaces sin roturas y contraste de texto de al menos 4,5 sobre fondos lisos). No se probó con un lector de pantalla.
+* **Bloqueos resueltos:**
+  * El azul sugerido (`#0284c7`) no llegaba a AA con texto blanco (4,10); se usó `#0369a1` (5,93).
+  * `display: flex/grid` anulaba el atributo `hidden`; se agregó la regla `[hidden] { display: none; }`.
+  * La tabla de `admin.html` desbordaba la página por los textos `.sr-only` posicionados; se resolvió con `position: relative` en el contenedor con scroll.
+* **Uso y validación de IA:** Usé Claude Code: escribió el HTML, el CSS, las ilustraciones SVG y esta bitácora, y ejecutó los linters y las verificaciones en el navegador. Yo revisé las páginas en el navegador, ajusté el horario del pie e hice los Pull Requests.
 
 ---
 
