@@ -10,6 +10,25 @@ Precios en pesos argentinos (ARS), verosímiles a diciembre de 2026. Imágenes: 
 
 ---
 
+## Propuesta e identidad visual
+
+**Termo & Frío** es un local de contraste térmico en Jujuy: primero el calor del sauna y después el frío de un helado artesanal. La identidad refleja ese contraste con un color cálido para `sauna` y uno frío para `heladeria`, sobre neutros claros.
+
+| Uso | HEX | Contraste medido (WCAG 2.2) |
+| :--- | :--- | :--- |
+| Sauna / calor (terracota) | `#c2410c` | 5,18 con texto blanco |
+| Heladería / frío (azul glaciar) | `#0369a1` | 5,93 con texto blanco |
+| Texto principal | `#1c1917` | 16,37 sobre el fondo |
+| Texto secundario | `#57534e` | 7,14 sobre el fondo |
+| Fondo | `#faf7f2` | — |
+| Superficie (tarjetas) | `#ffffff` | — |
+
+AA exige al menos 4,5 en texto normal. El azul sugerido en el issue (`#0284c7`) da 4,10 con blanco, por eso se usa `#0369a1`.
+
+Logo: [`frontend/assets/logo.svg`](../frontend/assets/logo.svg).
+
+---
+
 ## 1. Categorías
 
 | Slug (`category`) | Nombre visible | `rubro` | `temperaturaModo` |

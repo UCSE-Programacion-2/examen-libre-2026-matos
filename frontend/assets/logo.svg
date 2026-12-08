@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Termo y Frío">
+  <path d="M32 2a30 30 0 0 0 0 60z" fill="#c2410c"/>
+  <path d="M32 2a30 30 0 0 1 0 60z" fill="#0369a1"/>
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+    <path d="M17 44c-5-6 5-10 0-16s0-10 0-10M25 44c-5-6 5-10 0-16s0-10 0-10"/>
+    <path d="M45 20v24M35 26l20 12M35 38l20-12"/>
+  </g>
+</svg>
