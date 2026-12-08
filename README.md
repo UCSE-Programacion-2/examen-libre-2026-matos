@@ -7,6 +7,12 @@
 
 ---
 
+## 🎨 Enfoque de Diseño
+
+Mobile First, con dos colores que cuentan el contraste del local: terracota para el sauna y azul glaciar para la heladería, sobre neutros claros. La paleta cumple WCAG 2.2 AA (detalle en [docs/catalogo-base.md](./docs/catalogo-base.md)).
+
+---
+
 ## ⏰ Fechas Inamovibles
 
 | Hito | Fecha y Hora Límite | Modalidad |

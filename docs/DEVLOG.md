@@ -9,7 +9,7 @@
 ---
 
 ## Etapa 0 — Setup e Identidad (Issues #1–#2)
-* **PRs cerrados:** `#...`
+* **PRs cerrados:** `#23`, `#24`
 * **Resumen técnico y decisiones iniciales:**
   * Hooks activados con `node scripts/install-git-hooks.mjs` (`commit-msg` valida Conventional Commits y `pre-push` bloquea el push directo a `main`). Se verificó con un commit real que el hook acepta el formato `type(scope): subject`.
   * `npm install` y `npm run lint` ejecutados en `frontend/` y `backend/` sin errores. Se versionan los `package-lock.json` para que las instalaciones sean reproducibles.
