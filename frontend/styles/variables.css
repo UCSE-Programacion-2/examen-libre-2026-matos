@@ -1,0 +1,44 @@
+/* Design tokens de Termo & Frío. Los demás CSS usan estas variables. */
+:root {
+  /* Marca: calor (sauna) y frío (heladería) */
+  --color-sauna: #c2410c;
+  --color-sauna-dark: #9a3412;
+  --color-sauna-soft: #ffedd5;
+  --color-heladeria: #0369a1;
+  --color-heladeria-dark: #075985;
+  --color-heladeria-soft: #e0f2fe;
+
+  /* Neutros */
+  --color-bg: #faf7f2;
+  --color-surface: #fff;
+  --color-text: #1c1917;
+  --color-text-muted: #57534e;
+  --color-border: #78716c;
+
+  /* Estados */
+  --color-focus: #1d4ed8;
+  --color-danger: #b91c1c;
+  --color-on-accent: #fff;
+
+  /* Tipografía */
+  --font-body: system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+  --font-heading: georgia, 'Times New Roman', serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+
+  /* Espaciado (escala de 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Bordes */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-full: 999px;
+}
