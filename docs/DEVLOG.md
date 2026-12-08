@@ -10,8 +10,14 @@
 
 ## Etapa 0 — Setup e Identidad (Issues #1–#2)
 * **PRs cerrados:** `#...`
-* **Resumen técnico y decisiones iniciales:** *(Completar)*
-* **Uso y validación de IA:** *(Indicar si usaste IA, qué sugirió y cómo lo verificaste)*
+* **Resumen técnico y decisiones iniciales:**
+  * Hooks activados con `node scripts/install-git-hooks.mjs` (`commit-msg` valida Conventional Commits y `pre-push` bloquea el push directo a `main`). Se verificó con un commit real que el hook acepta el formato `type(scope): subject`.
+  * `npm install` y `npm run lint` ejecutados en `frontend/` y `backend/` sin errores. Se versionan los `package-lock.json` para que las instalaciones sean reproducibles.
+  * `README.md` completado con el usuario de GitHub (`@MacetaXL`).
+  * Catálogo base documentado en `docs/catalogo-base.md`: 3 categorías, 14 productos (6 de rubro `sauna`/`calor` y 8 de rubro `heladeria`/`frio`), atributos del modelo `Product`, ejemplo de cálculo del Combo Contraste Térmico y casos de prueba para los filtros.
+  * Decisión: `rubro` y `temperaturaModo` siempre coinciden (`sauna` ⇒ `calor`, `heladeria` ⇒ `frio`), pero se mantienen como campos separados porque la consigna los exige y cada uno tiene su propio filtro.
+  * Decisión: en las sesiones de sauna `aptoSinTACC` es `false` porque no hay alimentos; en el kit se usa como "libre de alérgenos".
+* **Uso y validación de IA:** Usé Claude Code (Anthropic) como asistente. Ejecutó la instalación de hooks y los linters, redactó `docs/catalogo-base.md` (productos, precios, descripciones y casos de prueba) y completó este README/DEVLOG. Yo revisé que el catálogo cumpla la consigna (3 categorías, 12+ productos, ambos rubros, los 5 atributos propios), controlé a mano el cálculo del combo (14.300 − 10 % = 12.870) y los resultados esperados de los filtros, y comprobé que el hook de commits y los linters funcionan.
 
 ---
 
