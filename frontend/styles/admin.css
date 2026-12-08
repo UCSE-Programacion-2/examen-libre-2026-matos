@@ -1,0 +1,66 @@
+/* Backoffice: formulario de producto e inventario. Mobile First. */
+.admin-layout {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+/* Sin esto la tabla ensancha la columna y desborda la página */
+.admin-layout > * {
+  min-width: 0;
+}
+
+.product-form {
+  display: grid;
+}
+
+.field-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+}
+
+.field-check input {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.form-actions,
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* La tabla se desplaza dentro de su caja, no la página entera */
+.table-scroll {
+  position: relative;
+  margin-top: var(--space-3);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.inventory {
+  width: 100%;
+  min-width: 56rem;
+  border-collapse: collapse;
+}
+
+.inventory th,
+.inventory td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+@media (min-width: 48rem) {
+  .product-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field-wide {
+    grid-column: 1 / -1;
+  }
+}

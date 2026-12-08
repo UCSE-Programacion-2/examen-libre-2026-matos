@@ -7,6 +7,8 @@
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/forms.css" />
+    <link rel="stylesheet" href="styles/admin.css" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -40,6 +42,149 @@
 
     <main class="site-main" id="contenido">
       <h1>Administración</h1>
+      <div class="admin-layout">
+        <section class="panel" aria-labelledby="form-title">
+          <h2 id="form-title">Crear / Editar Producto</h2>
+          <form class="form product-form" id="product-form">
+            <div class="field">
+              <label for="name">Nombre</label>
+              <input type="text" id="name" name="name" minlength="3" required />
+            </div>
+            <div class="field">
+              <label for="price">Precio (ARS)</label>
+              <input type="number" id="price" name="price" min="0" step="1" required />
+            </div>
+            <div class="field">
+              <label for="category">Categoría</label>
+              <select id="category" name="category" required>
+                <option value="">Elegí una opción</option>
+                <option value="sesiones-sauna">Sesiones de Sauna &amp; Spa</option>
+                <option value="helados-artesanales">Helados Artesanales</option>
+                <option value="postres-frios">Postres Fríos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rubro">Rubro</label>
+              <select id="rubro" name="rubro" required>
+                <option value="">Elegí una opción</option>
+                <option value="sauna">Sauna</option>
+                <option value="heladeria">Heladería</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="temperaturaModo">Temperatura</label>
+              <select id="temperaturaModo" name="temperaturaModo" required>
+                <option value="">Elegí una opción</option>
+                <option value="calor">Calor</option>
+                <option value="frio">Frío</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="duracionOPeso">Duración o peso</label>
+              <input type="text" id="duracionOPeso" name="duracionOPeso" required />
+            </div>
+            <div class="field">
+              <label for="stock">Stock</label>
+              <input type="number" id="stock" name="stock" min="0" step="1" required />
+            </div>
+            <div class="field">
+              <label for="image">Imagen (ruta o URL)</label>
+              <input type="text" id="image" name="image" />
+            </div>
+            <div class="field field-wide">
+              <label for="description">Descripción</label>
+              <textarea id="description" name="description" rows="3" required></textarea>
+            </div>
+            <div class="field-check field-wide">
+              <input type="checkbox" id="aptoSinTACC" name="aptoSinTACC" />
+              <label for="aptoSinTACC">Apto Sin TACC</label>
+            </div>
+            <div class="form-actions field-wide">
+              <button class="btn btn-primary" type="submit">Guardar producto</button>
+              <button class="btn btn-secondary" type="reset">Limpiar</button>
+            </div>
+          </form>
+        </section>
+
+        <section aria-labelledby="inventory-title">
+          <h2 id="inventory-title">Inventario</h2>
+          <div class="table-scroll" role="region" aria-labelledby="inventory-title" tabindex="0">
+            <table class="inventory">
+              <thead>
+                <tr>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">Rubro</th>
+                  <th scope="col">Precio</th>
+                  <th scope="col">Duración o peso</th>
+                  <th scope="col">Sin TACC</th>
+                  <th scope="col">Stock</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-body">
+                <tr>
+                  <th scope="row">Sesión Sauna Seco 45 min</th>
+                  <td>Sesiones de Sauna &amp; Spa</td>
+                  <td><span class="badge badge-sauna">Sauna</span></td>
+                  <td>$ 9.500</td>
+                  <td>45 min</td>
+                  <td>No</td>
+                  <td>12</td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn btn-secondary" type="button">
+                        Editar<span class="sr-only"> Sesión Sauna Seco 45 min</span>
+                      </button>
+                      <button class="btn btn-danger" type="button">
+                        Eliminar<span class="sr-only"> Sesión Sauna Seco 45 min</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Paleta Artesanal Frutilla al Agua</th>
+                  <td>Helados Artesanales</td>
+                  <td><span class="badge badge-heladeria">Heladería</span></td>
+                  <td>$ 2.400</td>
+                  <td>1 unidad</td>
+                  <td>Sí</td>
+                  <td>60</td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn btn-secondary" type="button">
+                        Editar<span class="sr-only"> Paleta Artesanal Frutilla al Agua</span>
+                      </button>
+                      <button class="btn btn-danger" type="button">
+                        Eliminar<span class="sr-only"> Paleta Artesanal Frutilla al Agua</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Torta Helada Cookies &amp; Cream</th>
+                  <td>Postres Fríos</td>
+                  <td><span class="badge badge-heladeria">Heladería</span></td>
+                  <td>$ 21.000</td>
+                  <td>1,2 kg</td>
+                  <td>No</td>
+                  <td>8</td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn btn-secondary" type="button">
+                        Editar<span class="sr-only"> Torta Helada Cookies &amp; Cream</span>
+                      </button>
+                      <button class="btn btn-danger" type="button">
+                        Eliminar<span class="sr-only"> Torta Helada Cookies &amp; Cream</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
