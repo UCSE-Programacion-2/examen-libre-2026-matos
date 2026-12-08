@@ -1,7 +1,7 @@
 # Termo & Frío — Sauna & Heladería Artesanal
 **Examen Final Libre — Programación II (UCSE, 2026)**
 
-* **Estudiante:** Francisco Matos *(completar usuario GitHub en Etapa 0)*
+* **Estudiante:** Francisco Matos — GitHub: [@MacetaXL](https://github.com/MacetaXL)
 * **Token de Autoría:** `LIBRE2026-MATOS-TF`
 * **Repositorio Oficial:** `https://github.com/UCSE-Programacion-2/examen-libre-2026-matos`
 
@@ -57,6 +57,7 @@ Este repositorio incluye **22 Issues pre-cargados** en la pestaña **Issues** ag
 ```bash
 node scripts/install-git-hooks.mjs
 ```
+Instala dos hooks en `.git/hooks/`: `commit-msg` (rechaza mensajes que no sigan `type(scope): subject`) y `pre-push` (bloquea el push directo a `main`).
 
 ### 2. Levantar el Backend
 ```bash
@@ -85,6 +86,7 @@ npm run lint
 ## 📚 Documentación Incluida en el Repositorio
 * **[docs/CONSIGNA.md](./docs/CONSIGNA.md):** Enunciado completo, requisitos técnicos, reglas anti-plagio y rúbrica.
 * **[docs/api-contract.md](./docs/api-contract.md):** Contrato REST recomendado para Termo & Frío.
+* **[docs/catalogo-base.md](./docs/catalogo-base.md):** Catálogo base del dominio (14 productos, atributos, regla del combo y casos de prueba de filtros).
 * **[docs/DEVLOG.md](./docs/DEVLOG.md):** Bitácora técnica obligatoria (decisiones, bloqueos y declaración de uso de IA).
 * **[docs/convencional-commits.md](./docs/convencional-commits.md):** Formato de commits exigido por el hook y GitHub Actions.
 * **[docs/api-tests.http](./docs/api-tests.http):** Colección de pruebas HTTP para REST Client.
