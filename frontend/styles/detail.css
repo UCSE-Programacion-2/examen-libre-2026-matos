@@ -1,0 +1,85 @@
+/* Ficha de producto. Mobile First: 1 columna; 2 columnas desde tablet. */
+.back-link {
+  display: inline-block;
+  padding: var(--space-2) 0;
+  margin-bottom: var(--space-4);
+  font-weight: 600;
+}
+
+.detail {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* El atributo hidden tiene que ganarle al display: grid / flex de las clases */
+.detail[hidden],
+.not-found[hidden] {
+  display: none;
+}
+
+.detail-image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.detail-category {
+  color: var(--color-text-muted);
+}
+
+.detail-price {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+.detail-attributes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.detail-attributes dt {
+  font-weight: 600;
+}
+
+.detail-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.detail-buy input {
+  width: 5rem;
+  min-height: 2.75rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .detail {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
