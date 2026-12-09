@@ -83,9 +83,14 @@ npm run lint
 ```
 
 ### Credenciales Ficticias de Prueba (Seed — Ley 25.326)
-*(Completar en Etapa 2 — Issue #15 con los usuarios ficticios generados por `npm run seed`)*
-* **Admin:** `admin@termo-y-frio.test` / `[completar]`
-* **Cliente:** `cliente@termo-y-frio.test` / `[completar]`
+Las crea `npm run seed`. Son datos inventados, solo para probar el proyecto.
+
+* **Admin:** `admin@termo-y-frio.test` / `AdminPassword123!`
+* **Cliente:** `cliente@termo-y-frio.test` / `ClientePassword123!`
+
+La colección [docs/api-tests.http](./docs/api-tests.http) prueba todos los endpoints.
+
+Si al conectar con Atlas aparece `querySrv ECONNREFUSED`, agregar `DNS_SERVERS=1.1.1.1,8.8.8.8` en `backend/.env`.
 
 ---
 
