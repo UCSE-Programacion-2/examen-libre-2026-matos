@@ -5,6 +5,8 @@
 **/.env
 **/.env.*
 **/.env.*.*
+# El ejemplo sin secretos sí se versiona
+!**/.env.example
 
 # Archivos del sistema
 .DS_Store
