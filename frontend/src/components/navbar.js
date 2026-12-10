@@ -2,6 +2,7 @@
 //   Visitante: "Ingresar"            (sin Admin)
 //   user:      saludo + Cerrar sesión (sin Admin)
 //   admin:     Admin + saludo + Cerrar sesión
+import { getCartCount } from '../utils/cart-storage.js';
 import { clearSession, getUser } from '../utils/session.js';
 
 const list = document.querySelector('.nav-list');
@@ -38,3 +39,14 @@ function renderNavbar() {
 }
 
 renderNavbar();
+
+// Contador del carrito: se actualiza al cambiar el carrito (también desde otra pestaña)
+const cartCount = document.querySelector('#cart-count');
+
+function renderCartCount() {
+  cartCount.textContent = getCartCount();
+}
+
+window.addEventListener('cart:change', renderCartCount);
+window.addEventListener('storage', renderCartCount);
+renderCartCount();

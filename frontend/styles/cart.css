@@ -96,3 +96,30 @@
     grid-row: span 2;
   }
 }
+
+.cart-empty {
+  margin-top: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.cart-empty[hidden],
+.cart-layout[hidden],
+.order-confirmation[hidden] {
+  display: none;
+}
+
+.order-confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.quantity-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

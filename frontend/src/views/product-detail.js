@@ -1,5 +1,7 @@
 // Ficha de detalle.html: lee ?id= de la URL y muestra el producto real.
 import { apiRequest } from '../api/api.js';
+import { showToast } from '../components/toast.js';
+import { addToCart } from '../utils/cart-storage.js';
 import {
   CATEGORY_LABELS,
   formatPrice,
@@ -51,7 +53,13 @@ function renderProduct(product) {
   const sinStock = product.stock === 0;
   quantity.disabled = sinStock;
   form.querySelector('button').disabled = sinStock;
-  form.dataset.productId = product._id;
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const added = addToCart(product, Number(quantity.value));
+    showToast(
+      added ? `Agregaste ${added} al carrito` : 'Ya tenés en el carrito todo el stock disponible',
+    );
+  };
 
   document.title = `${product.name} | Termo & Frío`;
   status.hidden = true;
