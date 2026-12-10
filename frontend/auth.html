@@ -44,7 +44,9 @@
       <div class="auth-layout">
         <section class="panel" aria-labelledby="login-title">
           <h2 id="login-title">Iniciar Sesión</h2>
-          <form class="form" id="login-form">
+          <form class="form" id="login-form" novalidate>
+            <p class="form-message" id="login-message" role="status" aria-live="polite" hidden></p>
+
             <div class="field">
               <label for="login-email">Correo electrónico</label>
               <input type="email" id="login-email" name="email" autocomplete="email" required />
@@ -66,7 +68,15 @@
 
         <section class="panel" aria-labelledby="register-title">
           <h2 id="register-title">Registrarse</h2>
-          <form class="form" id="register-form">
+          <form class="form" id="register-form" novalidate>
+            <p
+              class="form-message"
+              id="register-message"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+
             <div class="field">
               <label for="register-name">Nombre</label>
               <input
@@ -106,5 +116,7 @@
       <address>San Salvador de Jujuy, Argentina</address>
       <p>Lunes a domingo, de 11 a 23 hs</p>
     </footer>
+    <script type="module" src="src/components/navbar.js"></script>
+    <script type="module" src="src/views/auth.js"></script>
   </body>
 </html>
