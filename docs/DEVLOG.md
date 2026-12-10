@@ -37,10 +37,21 @@
 ---
 
 ## Etapa 2 — Backend Core & API REST (Issues #9–#15)
-* **PRs cerrados:** `#...`
-* **Decisiones de Modelado NoSQL y Seguridad (ADR-002):** *(Estructura del schema `Product`, validaciones, hashing `bcryptjs`, estrategia `JWT` y anonimización Ley 25.326)*
-* **Bloqueos resueltos:** *(Completar)*
-* **Uso y validación de IA:** *(Completar)*
+* **PRs cerrados:** `#32` (issue #9), `#33` (#10), `#34` (#11), `#35` (#12), `#36` (#13), `#37` (#14) y el PR de este issue (#15).
+* **Decisiones de Modelado NoSQL y Seguridad (ADR-002):**
+  * **Arquitectura MVC:** `models/`, `controllers/`, `routes/` y `middlewares/`; `app.js` arma Express y `server.js` valida el entorno, conecta la base y abre el puerto.
+  * **Schema `Product`:** un solo modelo para los dos rubros, con `enum` para `category`, `rubro` y `temperaturaModo`, `min: 0` en `price` y `stock`, y `timestamps`. Los productos no se relacionan con otros documentos, así que no hizo falta referenciar colecciones.
+  * **Contraseñas:** hash con `bcryptjs` (10 rondas) y `select: false`; nunca se devuelven.
+  * **Sesión:** JWT firmado con `JWT_SECRET`, vence en 8 horas y lleva `id` y `role`. El registro ignora cualquier `role` enviado.
+  * **Protección:** `verifyToken` (401) y `requireAdmin` (403) en las escrituras; lista de campos editables; errores uniformes `{ error: { code, message } }` sin detalles internos.
+  * **Ley 25.326:** solo usuarios ficticios (`.test`) y secretos en `.env`, fuera de Git.
+  * **Seed idempotente:** usa `upsert` por correo y por nombre de producto.
+* **Bloqueos resueltos:**
+  * `querySrv ECONNREFUSED` al conectar con Atlas: el DNS local rechazaba la consulta de Node; se agregó la variable opcional `DNS_SERVERS`.
+  * El `.gitignore` de la raíz ignoraba `.env.example`; se agregó una excepción.
+  * La cadena de conexión se pegó por error en `.env.example`; se detectó antes de commitear y se movió a `.env`.
+* **Uso y validación de IA:** Usé Claude Code: escribió el código del backend, el seed, las pruebas y esta bitácora, diagnosticó los errores y ejecutó las pruebas contra Atlas (las 23 peticiones de `docs/api-tests.http` respondieron el código esperado). Yo configuré el clúster y las credenciales en Atlas, revisé los cambios e hice los Pull Requests.
+* **Pendiente:** no se implementó el endpoint opcional `POST /api/orders`.
 
 ---
 
