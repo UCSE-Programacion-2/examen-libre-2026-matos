@@ -64,3 +64,44 @@
     grid-column: 1 / -1;
   }
 }
+
+.admin-layout[hidden],
+#admin-restricted[hidden] {
+  display: none;
+}
+
+/* Avisos de permisos (admin.html no carga detail.css) */
+.admin-status {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.admin-status[hidden] {
+  display: none;
+}
+
+#admin-restricted {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* Ventana de confirmación para eliminar */
+.confirm-dialog {
+  /* base.css pone margin: 0 a todo; auto lo vuelve a centrar */
+  margin: auto;
+  max-width: min(28rem, calc(100% - var(--space-8)));
+  padding: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.confirm-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.confirm-dialog p {
+  margin-block: var(--space-3) var(--space-4);
+}
