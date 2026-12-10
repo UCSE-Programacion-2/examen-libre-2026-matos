@@ -13,8 +13,17 @@ function toHttpError(error) {
   if (error.type === 'entity.parse.failed') {
     return new HttpError(400, 'BAD_REQUEST', 'El cuerpo no es un JSON válido');
   }
-  if (error.name === 'ValidationError' || error.name === 'CastError') {
-    return new HttpError(400, 'BAD_REQUEST', error.message);
+  // ValidationError: se juntan solo los mensajes de cada campo ("El precio no puede ser negativo")
+  if (error.name === 'ValidationError') {
+    const messages = Object.values(error.errors).map((fieldError) =>
+      fieldError.name === 'CastError'
+        ? `Valor inválido para ${fieldError.path}`
+        : fieldError.message,
+    );
+    return new HttpError(400, 'BAD_REQUEST', messages.join('. '));
+  }
+  if (error.name === 'CastError') {
+    return new HttpError(400, 'BAD_REQUEST', `Valor inválido para ${error.path}`);
   }
   // 11000: un índice único rechazó un duplicado
   if (error.code === 11000) {

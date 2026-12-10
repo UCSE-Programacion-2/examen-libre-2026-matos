@@ -57,7 +57,7 @@ Este repositorio incluye **22 Issues pre-cargados** en la pestaña **Issues** ag
 
 ## 🚀 Cómo Ejecutar el Proyecto Localmente
 
-*(Completar/ajustar si agregás pasos adicionales durante el desarrollo)*
+Requisitos: Node.js 24 y una base MongoDB (Atlas o local).
 
 ### 1. Activar Git Hooks (Conventional Commits)
 ```bash
@@ -71,7 +71,7 @@ cd backend
 npm install
 cp .env.example .env   # Configurar MONGO_URI y JWT_SECRET (nunca commitear .env)
 npm run seed           # Carga usuarios ficticios y 12+ productos de Termo & Frío
-npm run dev
+npm run dev            # API en http://localhost:4000/api
 ```
 
 ### 3. Levantar el Frontend (Vanilla)
@@ -79,8 +79,11 @@ npm run dev
 cd frontend
 npm install
 npm run lint
-# Servir frontend/ con VS Code Live Server o npx serve .
 ```
+
+Abrir `frontend/index.html` con **Live Server** de VS Code (sirve en `http://localhost:5500`, que ya está permitido por CORS). No funciona abriendo el archivo con doble clic: los módulos ES necesitan un servidor. Si usás otro puerto, agregalo en `FRONTEND_ORIGIN` del `backend/.env`.
+
+El backend tiene que estar corriendo. La URL de la API está en `frontend/src/api/api.js` (`API_BASE_URL`).
 
 ### Credenciales Ficticias de Prueba (Seed — Ley 25.326)
 Las crea `npm run seed`. Son datos inventados, solo para probar el proyecto.

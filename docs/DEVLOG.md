@@ -37,7 +37,7 @@
 ---
 
 ## Etapa 2 — Backend Core & API REST (Issues #9–#15)
-* **PRs cerrados:** `#32` (issue #9), `#33` (#10), `#34` (#11), `#35` (#12), `#36` (#13), `#37` (#14) y el PR de este issue (#15).
+* **PRs cerrados:** `#32` (issue #9), `#33` (#10), `#34` (#11), `#35` (#12), `#36` (#13), `#37` (#14) y `#38` (#15).
 * **Decisiones de Modelado NoSQL y Seguridad (ADR-002):**
   * **Arquitectura MVC:** `models/`, `controllers/`, `routes/` y `middlewares/`; `app.js` arma Express y `server.js` valida el entorno, conecta la base y abre el puerto.
   * **Schema `Product`:** un solo modelo para los dos rubros, con `enum` para `category`, `rubro` y `temperaturaModo`, `min: 0` en `price` y `stock`, y `timestamps`. Los productos no se relacionan con otros documentos, así que no hizo falta referenciar colecciones.
@@ -56,7 +56,20 @@
 ---
 
 ## Etapa 3 — Integración JS Vanilla (Issues #16–#21)
-* **PRs cerrados:** `#...`
-* **Decisiones de Integración Cliente-Servidor (ADR-003):** *(Configuración CORS, diseño de `api.js`, manejo de sesión, implementación del **Combo Contraste Térmico (-10%)** y CRUD Admin)*
-* **Bloqueos resueltos:** *(Completar)*
-* **Uso y validación de IA:** *(Completar)*
+* **PRs cerrados:** `#39` (issue #16), `#40` (#17), `#41` (#18), `#42` (#19), `#43` (#20) y el PR de este issue (#21).
+* **Decisiones de Integración Cliente-Servidor (ADR-003):**
+  * **CORS:** paquete `cors` con una lista de orígenes permitidos (`FRONTEND_ORIGIN` más los puertos locales de Live Server y Vite), solo los métodos y encabezados que usa la API. Un origen que no está en la lista no recibe el encabezado y el navegador bloquea la respuesta.
+  * **Cliente HTTP único (`src/api/api.js`):** todas las vistas llaman a `apiRequest`, que arma la URL, agrega `Content-Type` y `Authorization: Bearer`, convierte el cuerpo a JSON y transforma cualquier fallo en un `ApiError` con `status`, `code` y `message` (status `0` si no hay conexión).
+  * **Sesión (`src/utils/session.js`):** el token y un objeto mínimo `{ name, role }` se guardan en `localStorage`. `navbar.js` adapta el menú en las 5 vistas. Ocultar el enlace Admin es solo comodidad: la seguridad real la dan `verifyToken` y `requireAdmin` en el backend (se comprobó falsificando el rol en `localStorage`: la API respondió 401 y el panel se cerró).
+  * **Seguridad del DOM:** todo lo que viene del servidor se inserta con `createElement` y `textContent`, nunca con `innerHTML`, para evitar XSS.
+  * **Catálogo y detalle:** los filtros se envían como query params con `URLSearchParams`; cada vista tiene estados de carga, vacío y error con reintentar. El detalle traduce 400, 404 y falta de `?id=` a mensajes claros.
+  * **Combo Contraste Térmico (`src/utils/cart-storage.js`):** `hasCombo` usa `some()` para exigir al menos un ítem `sauna`/`calor` y uno `heladeria`/`frio`; el descuento es `Math.round(subtotal × 0,10)`. El carrito respeta el stock, se guarda en `localStorage` y avisa los cambios con el evento propio `cart:change` (y `storage` entre pestañas). El checkout es simulado: valida los datos, muestra un número de pedido y vacía el carrito.
+  * **Backoffice (`src/views/admin.js`):** verifica el rol al entrar, lista con `GET`, crea con `POST`, edita con `PUT` (el mismo formulario cambia de modo) y elimina con `DELETE` tras confirmar en un `<dialog>` nativo. Ante 401 borra la sesión; ante 403 muestra acceso restringido.
+  * **Delegación de eventos:** un solo listener por lista (catálogo, carrito, inventario) identifica el botón con `closest()` y `data-*`.
+* **Bloqueos resueltos:**
+  * Los módulos ES no cargan abriendo el HTML con doble clic (`file://`); hay que servir `frontend/` con Live Server.
+  * El mensaje de duplicado era genérico; ahora el backend responde "Ya existe una cuenta con ese correo".
+  * Los errores de validación salían en inglés y con detalles internos de Mongoose; ahora se devuelven solo los mensajes de cada campo, en castellano.
+  * ESLint marca `confirm()` (`no-alert`); se reemplazó por un `<dialog>`, que además se puede estilizar. El reset de `base.css` le quitaba el `margin: auto` que lo centra.
+* **Uso y validación de IA:** Usé Claude Code: escribió los módulos JS, los ajustes de HTML/CSS y backend y esta bitácora, y probó cada flujo en el navegador contra Atlas (filtros contra los casos de `docs/catalogo-base.md`, ids inválidos, registro y login, combo con montos calculados a mano, límite de stock, checkout, permisos y CRUD completo). Los datos de prueba se borraron después. Yo revisé los cambios, probé las páginas e hice los Pull Requests.
+* **Pendiente:** el endpoint opcional `POST /api/orders` no se implementó, así que los pedidos no se guardan en la base.

@@ -42,10 +42,30 @@
 
     <main class="site-main" id="contenido">
       <h1>Administración</h1>
-      <div class="admin-layout">
+      <p class="admin-status" id="admin-status" role="status">Verificando permisos…</p>
+
+      <section
+        class="panel not-found"
+        id="admin-restricted"
+        aria-labelledby="restricted-title"
+        hidden
+      >
+        <h2 id="restricted-title">Acceso restringido</h2>
+        <p id="restricted-message">Esta sección es solo para administradores.</p>
+        <a class="btn btn-primary" href="auth.html">Ingresar como administrador</a>
+      </section>
+
+      <div class="admin-layout" id="admin-panel" hidden>
         <section class="panel" aria-labelledby="form-title">
           <h2 id="form-title">Crear / Editar Producto</h2>
-          <form class="form product-form" id="product-form">
+          <form class="form product-form" id="product-form" novalidate>
+            <p
+              class="form-message field-wide"
+              id="admin-message"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
             <div class="field">
               <label for="name">Nombre</label>
               <input type="text" id="name" name="name" minlength="3" required />
@@ -100,8 +120,10 @@
               <label for="aptoSinTACC">Apto Sin TACC</label>
             </div>
             <div class="form-actions field-wide">
-              <button class="btn btn-primary" type="submit">Guardar producto</button>
-              <button class="btn btn-secondary" type="reset">Limpiar</button>
+              <button class="btn btn-primary" type="submit" id="product-submit">
+                Crear producto
+              </button>
+              <button class="btn btn-secondary" type="reset" id="product-reset">Limpiar</button>
             </div>
           </form>
         </section>
@@ -122,69 +144,22 @@
                   <th scope="col">Acciones</th>
                 </tr>
               </thead>
-              <tbody id="inventory-body">
-                <tr>
-                  <th scope="row">Sesión Sauna Seco 45 min</th>
-                  <td>Sesiones de Sauna &amp; Spa</td>
-                  <td><span class="badge badge-sauna">Sauna</span></td>
-                  <td>$ 9.500</td>
-                  <td>45 min</td>
-                  <td>No</td>
-                  <td>12</td>
-                  <td>
-                    <div class="row-actions">
-                      <button class="btn btn-secondary" type="button">
-                        Editar<span class="sr-only"> Sesión Sauna Seco 45 min</span>
-                      </button>
-                      <button class="btn btn-danger" type="button">
-                        Eliminar<span class="sr-only"> Sesión Sauna Seco 45 min</span>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Paleta Artesanal Frutilla al Agua</th>
-                  <td>Helados Artesanales</td>
-                  <td><span class="badge badge-heladeria">Heladería</span></td>
-                  <td>$ 2.400</td>
-                  <td>1 unidad</td>
-                  <td>Sí</td>
-                  <td>60</td>
-                  <td>
-                    <div class="row-actions">
-                      <button class="btn btn-secondary" type="button">
-                        Editar<span class="sr-only"> Paleta Artesanal Frutilla al Agua</span>
-                      </button>
-                      <button class="btn btn-danger" type="button">
-                        Eliminar<span class="sr-only"> Paleta Artesanal Frutilla al Agua</span>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Torta Helada Cookies &amp; Cream</th>
-                  <td>Postres Fríos</td>
-                  <td><span class="badge badge-heladeria">Heladería</span></td>
-                  <td>$ 21.000</td>
-                  <td>1,2 kg</td>
-                  <td>No</td>
-                  <td>8</td>
-                  <td>
-                    <div class="row-actions">
-                      <button class="btn btn-secondary" type="button">
-                        Editar<span class="sr-only"> Torta Helada Cookies &amp; Cream</span>
-                      </button>
-                      <button class="btn btn-danger" type="button">
-                        Eliminar<span class="sr-only"> Torta Helada Cookies &amp; Cream</span>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
+              <!-- Lo completa src/views/admin.js con los productos de la API -->
+              <tbody id="inventory-body"></tbody>
             </table>
           </div>
         </section>
       </div>
+      <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+        <form method="dialog">
+          <h2 id="confirm-title">¿Eliminar producto?</h2>
+          <p id="confirm-message"></p>
+          <div class="form-actions">
+            <button class="btn btn-secondary" value="cancel">Cancelar</button>
+            <button class="btn btn-danger" value="confirm">Eliminar</button>
+          </div>
+        </form>
+      </dialog>
     </main>
 
     <footer class="site-footer">
@@ -193,5 +168,6 @@
       <p>Lunes a domingo, de 11 a 23 hs</p>
     </footer>
     <script type="module" src="src/components/navbar.js"></script>
+    <script type="module" src="src/views/admin.js"></script>
   </body>
 </html>
