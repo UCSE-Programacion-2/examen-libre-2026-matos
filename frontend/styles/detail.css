@@ -83,3 +83,12 @@
     align-items: start;
   }
 }
+
+.detail-status {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.detail-status[hidden] {
+  display: none;
+}
