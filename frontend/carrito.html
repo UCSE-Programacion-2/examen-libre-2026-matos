@@ -42,67 +42,52 @@
 
     <main class="site-main" id="contenido">
       <h1>Carrito</h1>
-      <div class="cart-layout">
+      <section
+        class="panel order-confirmation"
+        id="order-confirmation"
+        aria-labelledby="order-title"
+        tabindex="-1"
+        hidden
+      >
+        <h2 id="order-title">¡Pedido confirmado!</h2>
+        <p id="order-summary"></p>
+        <a class="btn btn-secondary" href="index.html">Seguir comprando</a>
+      </section>
+
+      <div class="cart-layout" id="cart-layout">
         <section aria-labelledby="items-title">
           <h2 id="items-title">Tus productos</h2>
-          <ul class="cart-list" id="cart-items">
-            <li class="cart-item">
-              <img src="assets/img/sesiones-sauna.svg" alt="" width="96" height="62" />
-              <div class="cart-item-info">
-                <h3>Sesión Sauna Seco 45 min</h3>
-                <p>$ 9.500 c/u</p>
-              </div>
-              <div class="quantity" role="group" aria-label="Cantidad de Sesión Sauna Seco 45 min">
-                <button class="quantity-btn" type="button" aria-label="Quitar uno">&minus;</button>
-                <span>1</span>
-                <button class="quantity-btn" type="button" aria-label="Sumar uno">+</button>
-              </div>
-              <p class="cart-item-subtotal">$ 9.500</p>
-              <button class="btn btn-danger" type="button">
-                Eliminar<span class="sr-only"> Sesión Sauna Seco 45 min</span>
-              </button>
-            </li>
-            <li class="cart-item">
-              <img src="assets/img/helados-artesanales.svg" alt="" width="96" height="62" />
-              <div class="cart-item-info">
-                <h3>Paleta Artesanal Frutilla al Agua</h3>
-                <p>$ 2.400 c/u</p>
-              </div>
-              <div
-                class="quantity"
-                role="group"
-                aria-label="Cantidad de Paleta Artesanal Frutilla al Agua"
-              >
-                <button class="quantity-btn" type="button" aria-label="Quitar uno">&minus;</button>
-                <span>2</span>
-                <button class="quantity-btn" type="button" aria-label="Sumar uno">+</button>
-              </div>
-              <p class="cart-item-subtotal">$ 4.800</p>
-              <button class="btn btn-danger" type="button">
-                Eliminar<span class="sr-only"> Paleta Artesanal Frutilla al Agua</span>
-              </button>
-            </li>
-          </ul>
+          <p class="cart-empty" id="cart-empty" hidden>
+            Tu carrito está vacío. <a href="index.html">Ver el catálogo</a>
+          </p>
+          <ul class="cart-list" id="cart-items"></ul>
         </section>
 
         <section class="panel" aria-labelledby="summary-title">
           <h2 id="summary-title">Resumen</h2>
-          <p class="combo-active" id="combo-message" role="status">
+          <p class="combo-active" id="combo-message" role="status" hidden>
             Combo Contraste Térmico activado: tenés calor y frío en tu carrito.
           </p>
           <dl class="summary">
             <dt>Subtotal</dt>
-            <dd id="cart-subtotal">$ 14.300</dd>
+            <dd id="cart-subtotal">$ 0</dd>
             <dt>Descuento Combo Contraste Térmico (-10%)</dt>
-            <dd id="cart-discount">-$ 1.430</dd>
+            <dd id="cart-discount">$ 0</dd>
             <dt class="summary-total">Total Final</dt>
-            <dd class="summary-total" id="cart-total">$ 12.870</dd>
+            <dd class="summary-total" id="cart-total">$ 0</dd>
           </dl>
         </section>
 
         <section class="panel" aria-labelledby="checkout-title">
           <h2 id="checkout-title">Checkout simulado</h2>
-          <form class="form" id="checkout-form">
+          <form class="form" id="checkout-form" novalidate>
+            <p
+              class="form-message"
+              id="checkout-message"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
             <div class="field">
               <label for="checkout-name">Nombre y apellido</label>
               <input
@@ -146,5 +131,6 @@
       <p>Lunes a domingo, de 11 a 23 hs</p>
     </footer>
     <script type="module" src="src/components/navbar.js"></script>
+    <script type="module" src="src/views/cart.js"></script>
   </body>
 </html>
