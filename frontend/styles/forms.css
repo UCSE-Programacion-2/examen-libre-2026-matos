@@ -50,3 +50,22 @@
     align-items: start;
   }
 }
+
+/* Mensajes de los formularios (éxito, error, informativo) */
+.form-message {
+  padding: var(--space-3);
+  border-left: 4px solid var(--color-heladeria);
+  border-radius: var(--radius-sm);
+  background: var(--color-heladeria-soft);
+  color: var(--color-heladeria-dark);
+}
+
+.form-message[hidden] {
+  display: none;
+}
+
+.form-message-error {
+  border-color: var(--color-danger);
+  background: #fee2e2;
+  color: #991b1b;
+}

@@ -18,7 +18,10 @@ function toHttpError(error) {
   }
   // 11000: un índice único rechazó un duplicado
   if (error.code === 11000) {
-    return new HttpError(409, 'CONFLICT', 'Ya existe un registro con esos datos');
+    const message = error.keyValue?.email
+      ? 'Ya existe una cuenta con ese correo'
+      : 'Ya existe un registro con esos datos';
+    return new HttpError(409, 'CONFLICT', message);
   }
 
   // Error inesperado: se registra en el servidor y no se filtra al cliente

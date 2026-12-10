@@ -125,3 +125,24 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Saludo y botón de cierre de sesión en el menú */
+.nav-session {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-greeting {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.nav-logout {
+  border: 0;
+  background: none;
+  color: var(--color-heladeria-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
