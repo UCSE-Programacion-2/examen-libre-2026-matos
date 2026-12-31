@@ -55,6 +55,12 @@
   text-align: left;
 }
 
+/* Producto dado de baja (eliminación lógica) */
+.inventory .row-inactive {
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+}
+
 @media (min-width: 48rem) {
   .product-form {
     grid-template-columns: 1fr 1fr;

@@ -73,3 +73,16 @@
   * ESLint marca `confirm()` (`no-alert`); se reemplazó por un `<dialog>`, que además se puede estilizar. El reset de `base.css` le quitaba el `margin: auto` que lo centra.
 * **Uso y validación de IA:** Usé Claude Code: escribió los módulos JS, los ajustes de HTML/CSS y backend y esta bitácora, y probó cada flujo en el navegador contra Atlas (filtros contra los casos de `docs/catalogo-base.md`, ids inválidos, registro y login, combo con montos calculados a mano, límite de stock, checkout, permisos y CRUD completo). Los datos de prueba se borraron después. Yo revisé los cambios, probé las páginas e hice los Pull Requests.
 * **Pendiente:** el endpoint opcional `POST /api/orders` no se implementó, así que los pedidos no se guardan en la base.
+
+---
+
+## Correcciones posteriores a la mesa del 17/12/2026
+* **Observaciones del docente:**
+  * El checkout volvía a pedir el nombre aunque hubiera una sesión iniciada.
+  * La eliminación de productos debía ser lógica (activo / inactivo).
+* **Decisiones:**
+  * **Checkout (`src/views/cart.js`):** con sesión iniciada se usa el nombre de la cuenta (`getUser()`) y se oculta el campo. El visitante lo sigue completando.
+  * **Eliminación lógica:** `Product` tiene un campo `active` (por defecto `true`). `DELETE` lo pasa a `false` en lugar de borrar el documento. El catálogo y el detalle públicos solo devuelven activos; el administrador ve todos con `GET /api/products/all` y puede reactivar con `PATCH`.
+  * **Datos existentes:** se filtra con `{ active: { $ne: false } }` para que los productos guardados antes del cambio, que no tienen el campo, se sigan viendo sin migrar la base.
+* **Bloqueo resuelto:** si el evento `close` del `<dialog>` se demoraba, un "Cancelar" anterior podía repetir el `DELETE`. Se reemplazó `addEventListener` por `onclose`, que deja un solo manejador.
+* **Uso y validación de IA:** Usé Claude Code: escribió estos cambios y esta entrada, y los probó en el navegador y contra la API con una colección simulada en memoria (no contra MongoDB).

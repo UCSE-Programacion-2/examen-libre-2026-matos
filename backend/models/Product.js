@@ -25,6 +25,8 @@ const productSchema = new mongoose.Schema(
       required: [true, 'El stock es obligatorio'],
       min: [0, 'El stock no puede ser negativo'],
     },
+    // Eliminación lógica: false = dado de baja (sigue guardado, pero no se muestra)
+    active: { type: Boolean, default: true },
   },
   { timestamps: true },
 );

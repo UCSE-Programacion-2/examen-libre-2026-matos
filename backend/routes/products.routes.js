@@ -3,6 +3,7 @@ import {
   createProduct,
   deleteProduct,
   getProduct,
+  listAllProducts,
   listProducts,
   updateProduct,
 } from '../controllers/products.controller.js';
@@ -12,7 +13,10 @@ import { validateObjectId } from '../middlewares/validateObjectId.js';
 const router = Router();
 const onlyAdmin = [verifyToken, requireAdmin];
 
-// Públicas
+// Solo administradores. Va antes de '/:id' para que "all" no se tome como un id
+router.get('/all', onlyAdmin, listAllProducts);
+
+// Públicas (solo productos activos)
 router.get('/', listProducts);
 router.get('/:id', validateObjectId, getProduct);
 

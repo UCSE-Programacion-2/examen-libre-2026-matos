@@ -1,4 +1,4 @@
-// Backoffice de admin.html: listar, crear, editar y eliminar productos.
+// Backoffice de admin.html: listar, crear, editar, dar de baja y reactivar productos.
 // Las rutas de escritura de la API exigen token de admin (verifyToken + requireAdmin).
 import { apiRequest } from '../api/api.js';
 import { CATEGORY_LABELS, formatPrice, RUBRO_LABELS } from '../utils/format.js';
@@ -61,7 +61,8 @@ function actionButton(className, text, action, product) {
 }
 
 function createRow(product) {
-  const row = el('tr');
+  // Eliminación lógica: los productos dados de baja siguen en la tabla
+  const row = el('tr', product.active ? '' : 'row-inactive');
   const name = el('th', '', product.name);
   name.scope = 'row';
 
@@ -72,7 +73,9 @@ function createRow(product) {
   const wrapper = el('div', 'row-actions');
   wrapper.append(
     actionButton('btn btn-secondary', 'Editar', 'edit', product),
-    actionButton('btn btn-danger', 'Eliminar', 'delete', product),
+    product.active
+      ? actionButton('btn btn-danger', 'Eliminar', 'delete', product)
+      : actionButton('btn btn-primary', 'Reactivar', 'restore', product),
   );
   actions.append(wrapper);
 
@@ -84,6 +87,7 @@ function createRow(product) {
     el('td', '', product.duracionOPeso),
     el('td', '', product.aptoSinTACC ? 'Sí' : 'No'),
     el('td', '', product.stock),
+    el('td', '', product.active ? 'Activo' : 'Inactivo'),
     actions,
   );
   return row;
@@ -92,7 +96,7 @@ function createRow(product) {
 function messageRow(text) {
   const row = el('tr');
   const cell = el('td', '', text);
-  cell.colSpan = 8;
+  cell.colSpan = 9;
   row.append(cell);
   return row;
 }
@@ -100,7 +104,7 @@ function messageRow(text) {
 async function loadInventory() {
   tbody.replaceChildren(messageRow('Cargando inventario…'));
   try {
-    const { items } = await apiRequest('/products');
+    const { items } = await apiRequest('/products/all');
     productsById.clear();
     for (const item of items) productsById.set(item._id, item);
     tbody.replaceChildren(
@@ -196,17 +200,16 @@ const dialog = document.querySelector('#confirm-dialog');
 
 function confirmDelete(product) {
   document.querySelector('#confirm-message').textContent =
-    `Vas a eliminar "${product.name}". Esta acción no se puede deshacer.`;
+    `"${product.name}" dejará de verse en el catálogo. Vas a poder reactivarlo desde el inventario.`;
   dialog.returnValue = '';
   dialog.showModal();
   return new Promise((resolve) => {
-    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), {
-      once: true,
-    });
+    // onclose reemplaza al anterior: un "Cancelar" previo no puede confirmar esta baja
+    dialog.onclose = () => resolve(dialog.returnValue === 'confirm');
   });
 }
 
-// Un listener para todos los botones Editar y Eliminar
+// Un listener para todos los botones Editar, Eliminar y Reactivar
 tbody.addEventListener('click', async (event) => {
   const button = event.target.closest('button[data-action]');
   if (!button) return;
@@ -217,12 +220,20 @@ tbody.addEventListener('click', async (event) => {
     return;
   }
 
-  if (!(await confirmDelete(product))) return;
+  const restoring = button.dataset.action === 'restore';
+  if (!restoring && !(await confirmDelete(product))) return;
 
   try {
-    await apiRequest(`/products/${product._id}`, { method: 'DELETE' });
-    if (editingId === product._id) form.reset();
-    showMessage(`Producto eliminado: ${product.name}`, 'success');
+    if (restoring) {
+      await apiRequest(`/products/${product._id}`, { method: 'PATCH', body: { active: true } });
+    } else {
+      await apiRequest(`/products/${product._id}`, { method: 'DELETE' });
+      if (editingId === product._id) form.reset();
+    }
+    showMessage(
+      `Producto ${restoring ? 'reactivado' : 'dado de baja'}: ${product.name}`,
+      'success',
+    );
     await loadInventory();
   } catch (error) {
     if (!handleAuthError(error)) showMessage(`Error ${error.status}: ${error.message}`, 'error');

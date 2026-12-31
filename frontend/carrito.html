@@ -88,7 +88,9 @@
               aria-live="polite"
               hidden
             ></p>
-            <div class="field">
+            <!-- Con sesión iniciada, cart.js muestra este aviso y oculta el campo del nombre -->
+            <p class="checkout-customer" id="checkout-customer" hidden></p>
+            <div class="field" id="checkout-name-field">
               <label for="checkout-name">Nombre y apellido</label>
               <input
                 type="text"
