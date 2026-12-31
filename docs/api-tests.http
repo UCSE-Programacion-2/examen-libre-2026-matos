@@ -153,5 +153,26 @@ Authorization: Bearer {{adminToken}}
 DELETE {{baseUrl}}/products/{{productId}}
 Authorization: Bearer {{adminToken}}
 
-### 23. Ruta inexistente (404)
+### 23. Detalle de un producto dado de baja (404)
+GET {{baseUrl}}/products/{{productId}}
+
+### 24. Inventario completo como admin (200): el producto sigue, con "active": false
+GET {{baseUrl}}/products/all
+Authorization: Bearer {{adminToken}}
+
+### 25. Inventario completo sin token (401)
+GET {{baseUrl}}/products/all
+
+### 26. Reactivar como admin (200)
+PATCH {{baseUrl}}/products/{{productId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{ "active": true }
+
+### 27. Dar de baja de nuevo, para que no quede visible en el catálogo (200)
+DELETE {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{adminToken}}
+
+### 28. Ruta inexistente (404)
 GET {{baseUrl}}/no-existe

@@ -62,6 +62,7 @@ Contrato REST base para alinear `backend/` (Etapa 2) y `frontend/` (Etapa 3). Si
 ## 3. Productos (`/api/products`)
 
 ### `GET /api/products` (Público)
+* Devuelve solo los productos activos (`active` distinto de `false`).
 * **Query Params obligatorios (combinables):**
 * `category`: filtra por categoría exacta (`sesiones-sauna`, `helados-artesanales`, `postres-frios`).
 * `rubro`: filtra por `sauna` o `heladeria`.
@@ -88,11 +89,15 @@ Contrato REST base para alinear `backend/` (Etapa 2) y `frontend/` (Etapa 3). Si
 }
 ```
 
+### `GET /api/products/all` (Protegido: `admin`)
+* Igual que el anterior, pero incluye los productos dados de baja (`active: false`). Lo usa el inventario de `admin.html`.
+* **Respuestas:** `200 OK`, `401 Unauthorized`, `403 Forbidden`.
+
 ### `GET /api/products/:id` (Público)
 * **Respuestas:**
   * `200 OK` con `{ "item": { ... } }`
   * `400 Bad Request` si `:id` no es un `ObjectId` válido
-  * `404 Not Found` si el producto no existe
+  * `404 Not Found` si el producto no existe o está dado de baja
 
 ### `POST /api/products` (Protegido: `Bearer <token>` + rol `admin`)
 * **Headers:** `Authorization: Bearer <JWT_ADMIN>`
@@ -117,6 +122,7 @@ Contrato REST base para alinear `backend/` (Etapa 2) y `frontend/` (Etapa 3). Si
 * **Respuestas:** `200 OK`, `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`.
 
 ### `DELETE /api/products/:id` (Protegido: `admin`)
+* **Eliminación lógica:** no borra el documento, lo marca con `active: false`. Se reactiva con `PATCH /api/products/:id` y `{ "active": true }`.
 * **Respuestas:** `200 OK`, `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`.
 
 ---

@@ -16,7 +16,11 @@ const EDITABLE_FIELDS = [
   'duracionOPeso',
   'aptoSinTACC',
   'stock',
+  'active', // permite reactivar un producto dado de baja
 ];
+
+// "Distinto de false" también incluye los productos guardados antes de existir el campo
+const ONLY_ACTIVE = { active: { $ne: false } };
 
 function pickFields(body = {}) {
   return Object.fromEntries(
@@ -46,12 +50,19 @@ function buildFilter(query) {
 }
 
 export async function listProducts(req, res) {
+  const filter = { ...buildFilter(req.query), ...ONLY_ACTIVE };
+  const items = await Product.find(filter).sort({ category: 1, name: 1 });
+  res.status(200).json({ items });
+}
+
+// Para el panel de administración: incluye los productos dados de baja
+export async function listAllProducts(req, res) {
   const items = await Product.find(buildFilter(req.query)).sort({ category: 1, name: 1 });
   res.status(200).json({ items });
 }
 
 export async function getProduct(req, res) {
-  const item = await Product.findById(req.params.id);
+  const item = await Product.findOne({ _id: req.params.id, ...ONLY_ACTIVE });
 
   if (!item) {
     throw new HttpError(404, 'NOT_FOUND', 'Producto no encontrado');
@@ -86,8 +97,14 @@ export async function updateProduct(req, res) {
   res.status(200).json({ item });
 }
 
+// Eliminación lógica: no borra el documento, lo marca como inactivo.
+// Si ya estaba dado de baja, no lo encuentra y responde 404.
 export async function deleteProduct(req, res) {
-  const item = await Product.findByIdAndDelete(req.params.id);
+  const item = await Product.findOneAndUpdate(
+    { _id: req.params.id, ...ONLY_ACTIVE },
+    { active: false },
+    { new: true },
+  );
 
   if (!item) {
     throw new HttpError(404, 'NOT_FOUND', 'Producto no encontrado');
