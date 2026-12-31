@@ -106,6 +106,8 @@
 }
 
 .cart-empty[hidden],
+.checkout-customer[hidden],
+#checkout-name-field[hidden],
 .cart-layout[hidden],
 .order-confirmation[hidden] {
   display: none;

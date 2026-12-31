@@ -7,6 +7,7 @@ import {
   updateQuantity,
 } from '../utils/cart-storage.js';
 import { formatPrice, productImage } from '../utils/format.js';
+import { getUser } from '../utils/session.js';
 
 const list = document.querySelector('#cart-items');
 const empty = document.querySelector('#cart-empty');
@@ -89,6 +90,19 @@ list.addEventListener('click', (event) => {
   if (action === 'remove') removeFromCart(id);
 });
 
+// Con sesión iniciada se usa el nombre de la cuenta; solo el visitante lo escribe
+const nameInput = checkoutForm.elements.name;
+
+function renderCustomer() {
+  const user = getUser();
+  const customer = document.querySelector('#checkout-customer');
+  customer.hidden = !user;
+  customer.textContent = user ? `Pedido a nombre de ${user.name}` : '';
+  document.querySelector('#checkout-name-field').hidden = Boolean(user);
+  // Un campo deshabilitado no se valida: así el required no bloquea el envío
+  nameInput.disabled = Boolean(user);
+}
+
 // La dirección solo es obligatoria si se elige envío
 const delivery = checkoutForm.elements.delivery;
 const address = checkoutForm.elements.address;
@@ -111,7 +125,7 @@ checkoutForm.addEventListener('submit', (event) => {
 
   const { total, comboActive } = calculateTotals(items);
   const orderNumber = `TF-${Date.now().toString().slice(-6)}`;
-  const name = checkoutForm.elements.name.value.trim();
+  const name = getUser()?.name ?? nameInput.value.trim();
   const units = items.reduce((sum, item) => sum + item.quantity, 0);
 
   document.querySelector('#order-summary').textContent =
@@ -128,5 +142,9 @@ checkoutForm.addEventListener('submit', (event) => {
 });
 
 window.addEventListener('cart:change', renderCart);
-window.addEventListener('storage', renderCart);
+window.addEventListener('storage', () => {
+  renderCart();
+  renderCustomer(); // por si se inició o cerró sesión en otra pestaña
+});
 renderCart();
+renderCustomer();
